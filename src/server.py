@@ -84,6 +84,7 @@ class UpdateLeadReq(BaseModel):
     follow_up: Optional[str] = None
     next_action: Optional[str] = None
     stage: Optional[str] = None
+    source_url: Optional[str] = None
 
 
 class RemoveLeadsReq(BaseModel):
@@ -176,6 +177,7 @@ def leads_update(req: UpdateLeadReq) -> dict:
         "follow_up": req.follow_up,
         "next_action": req.next_action,
         "stage": req.stage,
+        "source_url": req.source_url,
     }.items() if v is not None}
     item = lead_store.update_lead(req.id, fields)
     if item is None:

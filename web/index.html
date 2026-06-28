@@ -4,27 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AiSheng · 智能商机平台</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='.5' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M20 3C20 3 34 19 34 27A14 14 0 1 1 6 27C6 19 20 3 20 3Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0a0a'/%3E%3Ctext x='20' y='27' font-family='Arial,Helvetica,sans-serif' font-size='19' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #07070c;
-      --bg-2: #0c0d16;
-      --surface: rgba(255,255,255,.045);
-      --surface-2: rgba(255,255,255,.07);
-      --border: rgba(255,255,255,.09);
-      --border-2: rgba(255,255,255,.14);
-      --text: #f3f4f8;
-      --text-sub: #9aa0b4;
-      --text-dim: #6a7086;
-      --violet: #a855f7;
-      --blue: #3b82f6;
-      --cyan: #22d3ee;
-      --pink: #ec4899;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --grad: linear-gradient(120deg, #a855f7 0%, #3b82f6 50%, #22d3ee 100%);
-      --grad-soft: linear-gradient(120deg, rgba(168,85,247,.18), rgba(34,211,238,.18));
-      --shadow: 0 8px 40px rgba(0,0,0,.45);
+      --bg: #ffffff;
+      --bg-2: #f7f7f8;
+      --surface: #ffffff;
+      --surface-2: #f4f4f5;
+      --border: #e6e6e9;
+      --border-2: #d6d6da;
+      --text: #0a0a0a;
+      --text-sub: #555759;
+      --text-dim: #8a8c90;
+      --violet: #0a0a0a;
+      --blue: #0a0a0a;
+      --cyan: #0a0a0a;
+      --pink: #0a0a0a;
+      --green: #0a0a0a;
+      --amber: #0a0a0a;
+      --grad: #0a0a0a;
+      --grad-soft: #f4f4f5;
+      --shadow: 0 8px 34px rgba(0,0,0,.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
@@ -330,7 +330,7 @@
       background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
     }
     .stage-select option { background: #14151f; }
-    .stage-pill { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+    .th-filter { margin-left:6px; font-size:12px; font-weight:600; padding:2px 4px; border:1px solid var(--border-2); border-radius:6px; background:#fff; color:var(--text); cursor:pointer; }
     .synced-tag { font-size: 11px; color: var(--green); font-weight: 600; }
     .btn-ghost {
       background: var(--surface-2); color: var(--text-sub); border: 1px solid var(--border);
@@ -370,6 +370,72 @@
       .hero-title { font-size: 32px; }
       .search-hero { padding: 50px 22px 44px; }
     }
+
+    /* ===== 黑白主题覆盖（白底黑字） ===== */
+    body::before { background: var(--bg); }
+    body::after { opacity: 1; background-image: radial-gradient(rgba(0,0,0,.045) 1px, transparent 1px); }
+    ::selection { background: rgba(0,0,0,.12); }
+
+    .logo-mark { filter: none; }
+    .topbar { background: rgba(255,255,255,.82); }
+    .tab.active { color: #fff; }
+    .tab.active::after { background: var(--text); }
+    .live-dot i { box-shadow: none; }
+
+    .search-hero {
+      background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
+    }
+    .search-hero::after { background: none; }
+    #inkCanvas { filter: blur(50px); opacity: .5; }
+    .eyebrow { color: var(--text-sub); background: var(--surface-2); }
+    .search-box {
+      background: #fff;
+      box-shadow: 0 10px 36px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.6);
+    }
+    .btn-primary { box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+
+    th { background: rgba(0,0,0,.025); }
+    td { border-bottom: 1px solid rgba(0,0,0,.06); }
+    tbody tr:hover td { background: rgba(0,0,0,.03); }
+    .est { color: var(--text); }
+    .edit-input { background: #fff; }
+
+    .badge-ipo { background: #ededf0; color: #0a0a0a; }
+    .badge-fin { background: #f2f2f4; color: #333; }
+    .badge-other { background: #f4f4f5; color: var(--text-sub); }
+
+    .spinner { border: 3px solid rgba(0,0,0,.1); border-top-color: var(--text); }
+
+    .news-cover { background: #f0f0f2; }
+    .pill-cn { background: #ededf0; color: #0a0a0a; }
+    .pill-en { background: #f2f2f4; color: #333; }
+    .pill-mix { background: #f4f4f5; color: var(--text-sub); }
+    .pill-tag { background: #ebebee; color: #0a0a0a; }
+
+    .vendor-tag { background: #efeff1; color: #0a0a0a; }
+    .price-in { color: #0a0a0a; }
+    .price-out { color: #444; }
+    .select-wrap select option { background: #fff; color: var(--text); }
+
+    .pager-tab.active { box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+    .arrow-btn:hover { border-color: #0a0a0a; background: #f0f0f2; }
+
+    .disc-off { color: #0a0a0a; }
+    .disc-new { color: #0a0a0a; }
+    .latest-badge { background: #ededf0; color: #0a0a0a; }
+
+    .stage-select { background-color: #fff; }
+    .stage-select option { background: #fff; }
+    .synced-tag { color: #0a0a0a; }
+    .btn-add { background: #f0f0f2; color: #0a0a0a; border: 1px solid var(--border-2); }
+    .btn-add:hover:not(:disabled) { background: #e7e7ea; }
+    .btn-sync { background: #111; color: #fff; border: 1px solid #111; }
+    .btn-sync:hover:not(:disabled) { background: #000; }
+
+    .toast.ok { background: #0a0a0a; border: 1px solid #0a0a0a; }
+    .toast.err { background: #3a3a3a; border: 1px solid #3a3a3a; }
+    .toast.info { background: #555; border: 1px solid #555; }
+    .config-warn { background: #f5f5f6; border: 1px solid var(--border-2); color: #444; }
   </style>
 </head>
 <body>
@@ -377,20 +443,9 @@
   <header class="topbar">
     <div class="brand">
       <svg class="logo-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#a855f7"/>
-            <stop offset=".5" stop-color="#3b82f6"/>
-            <stop offset="1" stop-color="#22d3ee"/>
-          </linearGradient>
-          <linearGradient id="lg2" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
-            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M20 3C20 3 34 19 34 27A14 14 0 1 1 6 27C6 19 20 3 20 3Z" fill="url(#lg)"/>
-        <path d="M13 28c0 4 3 7 7 7 1.6 0 3-.5 4.2-1.3-1 .4-2 .6-3.2.6-4 0-7-3-7-7 0-1.6.5-3 1.2-4.2C13.6 24.4 13 26.1 13 28Z" fill="url(#lg2)" opacity=".55"/>
-        <circle cx="24.5" cy="22" r="2.4" fill="#fff" opacity=".75"/>
+        <rect width="40" height="40" rx="9" fill="#0a0a0a"/>
+        <text x="20" y="27.5" font-family="-apple-system, Arial, Helvetica, sans-serif"
+              font-size="18.5" font-weight="800" fill="#ffffff" text-anchor="middle">AS</text>
       </svg>
       <div class="name">Ai<b>Sheng</b></div>
     </div>
@@ -457,7 +512,7 @@
       <div class="card">
         <div class="result-head">
           <div class="info" id="libInfo">商机库为空</div>
-          <div style="display:flex;gap:9px;flex-wrap:wrap">
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
             <button id="libRefreshBtn" class="btn btn-ghost">刷新</button>
             <button id="libRemoveBtn" class="btn btn-ghost" disabled>移除选中</button>
             <button id="syncBtn" class="btn btn-sync" disabled>同步选中到企业微信</button>
@@ -580,7 +635,7 @@
       const ctx = canvas.getContext("2d");
       let w = 0, h = 0, dpr = 1;
       const host = canvas.parentElement;
-      const colors = [[168,85,247],[59,130,246],[34,211,238],[236,72,153]];
+      const colors = [[255,106,0],[255,140,26],[255,170,51],[255,120,10]];
       function resize() {
         const r = host.getBoundingClientRect();
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -616,7 +671,7 @@
       function frame() {
         t += 1;
         ctx.clearRect(0, 0, w, h);
-        ctx.globalCompositeOperation = "lighter";
+        ctx.globalCompositeOperation = "source-over";
         for (const b of blobs) {
           b.ax += b.sx; b.ay += b.sy;
           const cx = (0.5 + Math.cos(b.ax) * 0.4 + Math.sin(b.ax * 1.7) * 0.07) * w;
@@ -661,8 +716,8 @@
 
     /* ===== 模块1：商机查询 ===== */
     const STAGE_COLORS = {
-      "待跟进": "#9aa0b4", "已联系": "#3b82f6", "商机确认": "#a855f7",
-      "方案报价": "#fbbf24", "已成交": "#34d399", "已搁置": "#6a7086",
+      "待跟进": "#c2c2c2", "已联系": "#909090", "商机确认": "#5c5c5c",
+      "方案报价": "#3a3a3a", "已成交": "#0a0a0a", "已搁置": "#d8d8d8",
     };
     let libStages = ["待跟进","已联系","商机确认","方案报价","已成交","已搁置"];
 
@@ -779,10 +834,39 @@
       return libStages.map(s =>
         `<option value="${esc(s)}"${s === cur ? " selected" : ""}>${esc(s)}</option>`).join("");
     }
+    let libAllItems = [];
+    function libIndustries() {
+      const list = [];
+      libAllItems.forEach(l => {
+        const k = (l.industry && l.industry.trim()) ? l.industry.trim() : "未分类";
+        if (!list.includes(k)) list.push(k);
+      });
+      return list.sort((a, b) => a.localeCompare(b, "zh"));
+    }
+    let libIndustrySel = "__all__";
+    function industryFilterHtml() {
+      const inds = libIndustries();
+      const opts = ['<option value="__all__">全部行业</option>']
+        .concat(inds.map(i => `<option value="${esc(i)}"${i === libIndustrySel ? " selected" : ""}>${esc(i)}</option>`))
+        .join("");
+      return `<select id="libIndustryFilter" class="th-filter">${opts}</select>`;
+    }
+
     function renderLib(data) {
-      const items = data.leads || [];
+      libAllItems = data.leads || [];
       if (data.stages && data.stages.length) libStages = data.stages;
-      if (items.length === 0) {
+      renderLibRows();
+    }
+
+    function renderLibRows() {
+      const inds = libIndustries();
+      if (libIndustrySel !== "__all__" && !inds.includes(libIndustrySel)) libIndustrySel = "__all__";
+      const filter = libIndustrySel;
+      const items = filter === "__all__"
+        ? libAllItems
+        : libAllItems.filter(l => ((l.industry && l.industry.trim()) ? l.industry.trim() : "未分类") === filter);
+
+      if (libAllItems.length === 0) {
         $("#libBody").innerHTML =
           `<div class="state lib-empty"><div class="big">商机库暂无数据</div>
            <div>在上方搜索后勾选有价值的线索，点击「加入商机库」即可沉淀到这里</div></div>`;
@@ -791,9 +875,10 @@
         $("#syncBtn").disabled = true;
         return;
       }
-      const rows = items.map(l => {
-        const color = STAGE_COLORS[l.stage] || "#9aa0b4";
-        return `
+
+      const bodyRows = items.length === 0
+        ? `<tr><td colspan="9" class="lib-cell-empty" style="text-align:center;color:var(--text-sub);padding:26px 12px">「${esc(filter)}」行业暂无商机，切换其他行业或选择「全部行业」查看</td></tr>`
+        : items.map(l => `
         <tr>
           <td class="col-check"><input type="checkbox" class="lib-check" data-id="${esc(l.id)}"></td>
           <td class="col-company">${esc(l.company)}
@@ -805,37 +890,41 @@
             <select class="stage-select lib-stage" data-id="${esc(l.id)}">
               ${stageOptions(l.stage || "待跟进")}
             </select>
-            <span class="stage-pill" style="background:${color};box-shadow:0 0 6px ${color}"></span>
           </td>
           <td><input class="edit-input lib-edit" data-id="${esc(l.id)}" data-f="follow_up"
                 value="${esc(l.follow_up || '')}" placeholder="填写跟进记录"></td>
           <td><input class="edit-input lib-edit" data-id="${esc(l.id)}" data-f="next_action"
                 value="${esc(l.next_action || '')}" placeholder="填写下一步"></td>
-          <td><a class="link" ${l.source_url ? `href="${esc(l.source_url)}" target="_blank" rel="noopener"` : 'style="color:var(--text-dim);pointer-events:none"'}>来源</a></td>
-        </tr>`;
-      }).join("");
+          <td><input class="edit-input lib-edit" data-id="${esc(l.id)}" data-f="source_url"
+                value="${esc(l.source_url || '')}" placeholder="填写网页链接"></td>
+        </tr>`).join("");
+
       $("#libBody").innerHTML = `
         <div class="table-wrap"><table>
           <thead><tr>
             <th class="col-check"><input type="checkbox" id="libCheckAll"></th>
-            <th>公司名称</th><th>行业</th><th>地域</th><th>预估月消</th>
-            <th>商机阶段</th><th>跟进记录</th><th>下一步动作</th><th>来源</th>
+            <th>公司名称</th>
+            <th>行业 ${industryFilterHtml()}</th>
+            <th>地域</th><th>月消</th>
+            <th>商机阶段</th><th>跟进记录</th><th>下一步动作</th><th>网页</th>
           </tr></thead>
-          <tbody>${rows}</tbody>
+          <tbody>${bodyRows}</tbody>
         </table></div>`;
-      $("#libInfo").innerHTML = `共 <b>${items.length}</b> 条沉淀商机`;
+      $("#libInfo").innerHTML = filter === "__all__"
+        ? `共 <b>${libAllItems.length}</b> 条沉淀商机`
+        : `共 <b>${libAllItems.length}</b> 条 · 「${esc(filter)}」<b>${items.length}</b> 条`;
 
-      $("#libCheckAll").addEventListener("change", e => {
+      const indSel = $("#libIndustryFilter");
+      if (indSel) indSel.addEventListener("change", e => { libIndustrySel = e.target.value; renderLibRows(); });
+
+      const checkAll = $("#libCheckAll");
+      if (checkAll) checkAll.addEventListener("change", e => {
         $$(".lib-check").forEach(c => (c.checked = e.target.checked));
         updateLibBtns();
       });
       $$(".lib-check").forEach(c => c.addEventListener("change", updateLibBtns));
       $$(".lib-stage").forEach(sel => sel.addEventListener("change", e => {
-        const id = e.target.dataset.id;
-        pushLibUpdate(id, { stage: e.target.value });
-        const color = STAGE_COLORS[e.target.value] || "#9aa0b4";
-        const pill = e.target.parentElement.querySelector(".stage-pill");
-        if (pill) { pill.style.background = color; pill.style.boxShadow = `0 0 6px ${color}`; }
+        pushLibUpdate(e.target.dataset.id, { stage: e.target.value });
       }));
       $$(".lib-edit").forEach(inp => {
         let timer;
@@ -845,7 +934,13 @@
           timer = setTimeout(() => pushLibUpdate(id, { [f]: v }), 600);
         });
       });
-      updateLibBtns();
+
+      if (items.length === 0) {
+        $("#libRemoveBtn").disabled = true;
+        $("#syncBtn").disabled = true;
+      } else {
+        updateLibBtns();
+      }
     }
 
     async function pushLibUpdate(id, fields) {

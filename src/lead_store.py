@@ -82,7 +82,7 @@ def add_leads(leads: list[dict]) -> int:
 
 def update_lead(lead_id: str, fields: dict) -> Optional[dict]:
     """更新单条商机的人工维护字段（跟进记录/下一步/阶段）。返回更新后的条目或 None。"""
-    allowed = {"follow_up", "next_action", "stage"}
+    allowed = {"follow_up", "next_action", "stage", "source_url"}
     with _LOCK:
         store = _load()
         item = store.get(lead_id)
