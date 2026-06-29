@@ -24,6 +24,8 @@
       --amber: #0a0a0a;
       --grad: #0a0a0a;
       --grad-soft: #f4f4f5;
+      --ali: #ff6a00;
+      --ali-soft: rgba(255,106,0,.12);
       --shadow: 0 8px 34px rgba(0,0,0,.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -76,11 +78,11 @@
       color: var(--text-sub); font-size: 14.5px; font-weight: 600;
       padding: 9px 18px; border-radius: 11px; transition: .2s; font-family: inherit;
     }
-    .tab:hover { color: var(--text); background: var(--surface); }
-    .tab.active { color: #fff; background: var(--surface-2); }
+    .tab:hover { color: var(--ali); background: var(--ali-soft); }
+    .tab.active { color: var(--ali); background: var(--ali-soft); }
     .tab.active::after {
       content: ""; position: absolute; left: 18px; right: 18px; bottom: 3px; height: 2px;
-      background: var(--grad); border-radius: 2px;
+      background: var(--ali); border-radius: 2px;
     }
     .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
     .live-dot {
@@ -156,7 +158,7 @@
       border: 1px solid var(--border); border-radius: 20px; font-size: 13px;
       cursor: pointer; transition: .18s; font-weight: 500;
     }
-    .tag:hover { color: #fff; border-color: var(--border-2); background: var(--surface-2); }
+    .tag:hover { color: var(--ali); border-color: var(--ali); background: var(--ali-soft); }
 
     /* 统计条 */
     .stat-row { display: flex; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
@@ -292,8 +294,8 @@
       color: var(--text-sub); font-size: 13px; font-weight: 600;
       padding: 8px 16px; border-radius: 9px; transition: .2s;
     }
-    .pager-tab:hover { color: var(--text); }
-    .pager-tab.active { color: #fff; background: var(--grad); box-shadow: 0 4px 16px rgba(99,102,241,.4); }
+    .pager-tab:hover { color: var(--ali); }
+    .pager-tab.active { color: #fff; background: var(--ali); box-shadow: 0 4px 16px rgba(255,106,0,.4); }
     .pager-arrows { display: flex; gap: 7px; }
     .arrow-btn {
       width: 38px; height: 38px; border-radius: 11px; cursor: pointer;
@@ -330,13 +332,28 @@
       background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
     }
     .stage-select option { background: #14151f; }
-    .th-filter { margin-left:6px; font-size:12px; font-weight:600; padding:2px 4px; border:1px solid var(--border-2); border-radius:6px; background:#fff; color:var(--text); cursor:pointer; }
+    .th-filter { margin-left:8px; font-size:12px; font-weight:500; padding:4px 9px; border:1px solid var(--border-2); border-radius:6px; background:#fff; color:var(--text); cursor:text; width:104px; vertical-align:middle; }
+    .th-filter::placeholder { color: var(--text-dim); font-weight:400; }
+    .th-filter:focus { outline:none; border-color:var(--ali); box-shadow:0 0 0 2px rgba(255,106,0,.18); }
+    /* 商机库 Excel 风格网格 */
+    table.excel { border-collapse: collapse; width: 100%; min-width: 1080px; }
+    table.excel th, table.excel td { border: 1px solid #e4e4e8; padding: 0; vertical-align: middle; }
+    table.excel thead th { background: #f5f5f7; padding: 11px 12px; font-weight: 700; font-size: 13px; color: var(--text); white-space: nowrap; text-align: left; }
+    table.excel thead th.th-industry { padding-top: 7px; padding-bottom: 7px; }
+    table.excel td { background: #fff; height: 44px; }
+    table.excel tbody tr:hover td { background: #fff7ef; }
+    table.excel .col-check { width: 46px; text-align: center; padding: 0; }
+    table.excel .edit-input { width: 100%; border: none; border-radius: 0; background: transparent; padding: 11px 12px; font-size: 13px; min-width: 0; }
+    table.excel .edit-input:focus { background: #fff7ef; box-shadow: inset 0 0 0 2px var(--ali); }
+    table.excel .stage-select { border: none; border-radius: 0; background: transparent; width: 100%; padding: 11px 30px 11px 12px; font-size: 13px; }
+    table.excel .col-company .edit-input { font-weight: 700; }
+    table.excel .synced-tag { display: block; padding: 0 12px 6px; }
     .synced-tag { font-size: 11px; color: var(--green); font-weight: 600; }
     .btn-ghost {
       background: var(--surface-2); color: var(--text-sub); border: 1px solid var(--border);
       padding: 9px 16px; font-size: 13px;
     }
-    .btn-ghost:hover { color: #fff; border-color: var(--border-2); }
+    .btn-ghost:hover { color: var(--ali); border-color: var(--ali); }
     .btn-add {
       background: rgba(168,85,247,.16); color: #d8b4fe; border: 1px solid rgba(168,85,247,.32);
       padding: 9px 18px; font-size: 13.5px;
@@ -378,8 +395,8 @@
 
     .logo-mark { filter: none; }
     .topbar { background: rgba(255,255,255,.82); }
-    .tab.active { color: #fff; }
-    .tab.active::after { background: var(--text); }
+    .tab.active { color: var(--ali); }
+    .tab.active::after { background: var(--ali); }
     .live-dot i { box-shadow: none; }
 
     .search-hero {
@@ -417,7 +434,7 @@
     .price-out { color: #444; }
     .select-wrap select option { background: #fff; color: var(--text); }
 
-    .pager-tab.active { box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+    .pager-tab.active { box-shadow: 0 4px 14px rgba(255,106,0,.35); }
     .arrow-btn:hover { border-color: #0a0a0a; background: #f0f0f2; }
 
     .disc-off { color: #0a0a0a; }
@@ -436,6 +453,157 @@
     .toast.err { background: #3a3a3a; border: 1px solid #3a3a3a; }
     .toast.info { background: #555; border: 1px solid #555; }
     .config-warn { background: #f5f5f6; border: 1px solid var(--border-2); color: #444; }
+
+    /* ===== 商机情况：页头 / 分区标题 ===== */
+    .ops-hero {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      padding: 26px 28px; margin-bottom: 26px; border-radius: 20px; flex-wrap: wrap;
+      background: linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 100%); color: #fff;
+      border: 1px solid var(--border);
+    }
+    .ops-hero-title { font-size: 26px; font-weight: 850; letter-spacing: -.5px; }
+    .ops-hero-title::before { content: ""; display: inline-block; width: 8px; height: 22px; border-radius: 3px; background: var(--ali); margin-right: 11px; transform: translateY(3px); }
+    .ops-hero-sub { font-size: 13.5px; color: rgba(255,255,255,.7); margin-top: 7px; }
+    .ops-hero-date { font-size: 13px; color: rgba(255,255,255,.85); font-weight: 600; }
+
+    .block-label { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 800; letter-spacing: -.2px; margin-bottom: 14px; }
+    .bl-dot { width: 7px; height: 18px; border-radius: 3px; background: var(--ali); display: inline-block; }
+    .block-sub { font-size: 13px; color: var(--text-sub); margin: -8px 0 15px; }
+
+    /* ===== 第一块：商机数据看板 ===== */
+    .dash-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .dash-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 22px; box-shadow: var(--shadow);
+    }
+    .dash-card .dc-title { font-size: 13.5px; color: var(--text-sub); font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 7px; }
+    .dash-card .dc-title b { color: var(--ali); }
+    .dc-goals { grid-column: span 5; }
+    .dc-pipe  { grid-column: span 4; }
+    .dc-new   { grid-column: span 3; }
+    .dc-key   { grid-column: span 12; }
+    @media (max-width: 1080px) {
+      .dc-goals, .dc-pipe, .dc-new, .dc-key { grid-column: 1 / -1; }
+    }
+
+    /* 目标进度环 */
+    .rings { display: flex; gap: 26px; flex-wrap: wrap; }
+    .ring-item { display: flex; flex-direction: column; align-items: center; gap: 9px; flex: 1; min-width: 120px; }
+    .ring {
+      --pct: 0; --rc: var(--ali);
+      width: 116px; height: 116px; border-radius: 50%;
+      background: conic-gradient(var(--rc) calc(var(--pct) * 1%), #ededf0 0);
+      display: grid; place-items: center; position: relative;
+    }
+    .ring::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: var(--surface); }
+    .ring-num { position: relative; font-size: 24px; font-weight: 850; letter-spacing: -.5px; }
+    .ring-cap { font-size: 13px; color: var(--text-sub); font-weight: 600; }
+    .ring-meta { font-size: 11.5px; color: var(--text-dim); }
+
+    /* Pipeline 估值 */
+    .pipe-num { font-size: 34px; font-weight: 850; letter-spacing: -1px; }
+    .pipe-num .u { font-size: 15px; font-weight: 700; color: var(--text-sub); margin-left: 4px; }
+    .pipe-meta { font-size: 12.5px; color: var(--text-sub); margin: 6px 0 16px; }
+    .pipe-bar { display: flex; height: 12px; border-radius: 7px; overflow: hidden; background: #ededf0; }
+    .pipe-seg { height: 100%; }
+    .pipe-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 13px; }
+    .pl-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-sub); }
+    .pl-dot { width: 9px; height: 9px; border-radius: 3px; }
+
+    /* 新增线索 */
+    .new-num { font-size: 40px; font-weight: 850; letter-spacing: -1.5px; line-height: 1; }
+    .new-sub { font-size: 12.5px; color: var(--text-sub); margin: 8px 0 18px; }
+    .spark { display: flex; align-items: flex-end; gap: 7px; height: 64px; }
+    .spark-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; justify-content: flex-end; }
+    .spark-bar { width: 100%; border-radius: 5px 5px 0 0; background: #ededf0; min-height: 4px; transition: height .3s; }
+    .spark-col.cur .spark-bar { background: var(--ali); }
+    .spark-lbl { font-size: 10.5px; color: var(--text-dim); }
+
+    /* 重点攻坚 */
+    .key-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .key-item {
+      display: flex; align-items: center; gap: 13px; padding: 13px 15px;
+      border: 1px solid var(--border); border-radius: 13px; background: #fff7ef;
+    }
+    .key-rank { width: 26px; height: 26px; border-radius: 8px; background: var(--ali); color: #fff; font-weight: 800; font-size: 13px; display: grid; place-items: center; flex-shrink: 0; }
+    .key-main { flex: 1; min-width: 0; }
+    .key-co { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .key-meta { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .key-spend { font-weight: 800; color: var(--ali); white-space: nowrap; font-size: 14px; }
+    .key-empty { color: var(--text-sub); font-size: 13px; padding: 8px 2px; }
+
+    /* 看板入口按钮 */
+    .btn-board {
+      border: 1px solid var(--border-2); background: var(--surface); color: var(--text);
+      padding: 5px 13px; font-size: 12.5px; font-weight: 600; border-radius: 8px;
+      cursor: pointer; font-family: inherit; transition: .16s; white-space: nowrap;
+    }
+    .btn-board:hover { color: var(--ali); border-color: var(--ali); background: var(--ali-soft); }
+    table.excel .col-board { text-align: center; width: 78px; }
+
+    /* ===== 商机看板弹窗 ===== */
+    .board-mask {
+      position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+      background: rgba(10,10,12,.5); backdrop-filter: blur(4px); padding: 24px;
+    }
+    .board {
+      position: relative; width: 100%; max-width: 760px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: boardIn .22s ease;
+    }
+    @keyframes boardIn { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+    .board-close {
+      position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--border-2); background: var(--surface-2); color: var(--text-sub);
+      font-size: 20px; line-height: 1; cursor: pointer; z-index: 3; transition: .16s;
+    }
+    .board-close:hover { color: var(--ali); border-color: var(--ali); }
+    .board-head {
+      padding: 28px 30px 22px; background: linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 100%); color: #fff;
+      border-radius: 20px 20px 0 0;
+    }
+    .board-co { font-size: 23px; font-weight: 850; letter-spacing: -.5px; }
+    .board-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+    .board-chip { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 7px 13px; font-size: 12.5px; }
+    .board-chip .ck { color: rgba(255,255,255,.6); margin-right: 6px; }
+    .board-chip.stage { background: var(--ali); border-color: var(--ali); font-weight: 700; }
+
+    /* 时间线 */
+    .board-timeline { padding: 34px 30px 26px; }
+    .tl-track { display: flex; align-items: flex-start; position: relative; }
+    .tl-node { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; opacity: .45; transition: .25s; }
+    .tl-node.cur { opacity: 1; }
+    .tl-node.done { opacity: .85; }
+    .tl-line { position: absolute; top: 21px; left: 50%; width: 100%; height: 3px; background: #e4e4e8; z-index: 0; }
+    .tl-node:last-child .tl-line { display: none; }
+    .tl-node.done .tl-line, .tl-node.cur .tl-line { background: var(--ali); }
+    .tl-dot {
+      width: 44px; height: 44px; border-radius: 50%; background: #ededf0; color: var(--text-sub);
+      display: grid; place-items: center; font-weight: 800; font-size: 15px; position: relative; z-index: 1;
+      border: 3px solid var(--surface); transition: .25s;
+    }
+    .tl-node.done .tl-dot { background: var(--ali); color: #fff; }
+    .tl-node.cur .tl-dot {
+      background: var(--ali); color: #fff; width: 60px; height: 60px; font-size: 19px;
+      box-shadow: 0 0 0 6px var(--ali-soft), 0 8px 22px rgba(255,106,0,.4); margin-top: -8px;
+    }
+    .tl-name { margin-top: 11px; font-size: 14px; font-weight: 700; }
+    .tl-node.cur .tl-name { font-size: 15.5px; color: var(--ali); }
+    .tl-state { font-size: 11.5px; color: var(--text-sub); margin-top: 3px; }
+    .tl-node.cur .tl-state { color: var(--ali); font-weight: 600; }
+
+    .board-foot { padding: 4px 30px 30px; }
+    .bf-row { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); }
+    .bf-row .bf-k { width: 92px; flex-shrink: 0; font-size: 13px; color: var(--text-sub); font-weight: 600; }
+    .bf-row .bf-v { font-size: 13.5px; color: var(--text); flex: 1; word-break: break-word; }
+    .bf-row .bf-v a { color: var(--ali); }
+    .bf-row .bf-v .empty { color: var(--text-dim); }
+
+    /* 复盘占位 */
+    .review-empty { padding: 56px 24px; text-align: center; }
+    .re-icon { font-size: 40px; color: var(--text-dim); line-height: 1; }
+    .re-title { font-size: 16px; font-weight: 700; margin-top: 14px; }
+    .re-sub { font-size: 13px; color: var(--text-sub); margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -450,7 +618,7 @@
       <div class="name">Ai<b>Sheng</b></div>
     </div>
     <nav class="tabs">
-      <button class="tab active" data-view="leads">商机查询</button>
+      <button class="tab active" data-view="leads">商机情况</button>
       <button class="tab" data-view="news">实时新闻</button>
       <button class="tab" data-view="prices">模型信息</button>
     </nav>
@@ -460,69 +628,49 @@
   </header>
 
   <main class="content">
-    <!-- ========== 模块1：商机查询 ========== -->
+    <!-- ========== 模块1：商机情况 ========== -->
     <section id="view-leads">
-      <div class="search-hero">
-        <canvas id="inkCanvas"></canvas>
-        <div class="search-hero-inner">
-          <div class="eyebrow">✦ AI 驱动的智能商机引擎</div>
-          <h1 class="hero-title">发现下一个<span class="grad">高价值客户</span></h1>
-          <p class="hero-sub">输入客户领域大类，AI 自动全网检索融资 / 上市企业，按上云适配度打分并补全 9 维商机画像。</p>
-          <div class="search-box">
-            <input id="kw" type="text" placeholder="例如：生命科学、AI、游戏、跨境电商、新能源…" />
-            <button id="searchBtn" class="btn btn-primary">开始搜索</button>
-          </div>
-          <div class="quick-tags">
-            <span>试试：</span>
-            <span class="tag">生命科学</span><span class="tag">AI</span><span class="tag">游戏</span>
-            <span class="tag">跨境电商</span><span class="tag">新能源</span><span class="tag">芯片</span><span class="tag">SaaS</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="stat-row">
-        <div class="stat-card"><div class="num" id="statRaw">—</div><div class="lbl">本次采集</div></div>
-        <div class="stat-card"><div class="num" id="statHit">—</div><div class="lbl">精筛线索</div></div>
-        <div class="stat-card"><div class="num">9</div><div class="lbl">商机维度</div></div>
-        <div class="stat-card"><div class="num">实时</div><div class="lbl">企微同步</div></div>
-      </div>
-
-      <div id="configWarn" class="config-warn hidden"></div>
-
-      <div class="card">
-        <div class="result-head">
-          <div class="info" id="resultInfo">尚未搜索</div>
-          <button id="addBtn" class="btn btn-add" disabled>加入商机库</button>
-        </div>
-        <div id="resultBody">
-          <div class="state">
-            <div class="big">输入领域关键词，点击「开始搜索」</div>
-            <div>结果按 9 个商机维度展示，勾选后可「加入商机库」长期沉淀与跟进</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 沉淀商机库 -->
-      <div class="section-head" style="margin-top:38px;margin-bottom:16px">
+      <div class="ops-hero">
         <div>
-          <div class="section-title">商机库</div>
-          <div class="section-sub" id="libSub">已沉淀的商机会长期保留，可更新跟进进度，并同步到企业微信。</div>
+          <div class="ops-hero-title">商机情况</div>
+          <div class="ops-hero-sub">客户全景记录与商机进展看板 · 数据由商机库实时计算</div>
         </div>
+        <div class="ops-hero-date" id="opsDate"></div>
       </div>
+
+      <!-- 第一块：商机数据 -->
+      <div class="block-label"><span class="bl-dot"></span>商机数据</div>
+      <div id="dashGrid" class="dash-grid">
+        <div class="state" style="grid-column:1/-1;padding:40px">加载中…</div>
+      </div>
+
+      <!-- 第二块：商机汇报底表 -->
+      <div class="block-label" style="margin-top:36px"><span class="bl-dot"></span>商机汇报底表</div>
+      <div class="block-sub">逐条维护客户商机字段，点击行末「看板」查看单个商机的进展时间线。</div>
       <div class="card">
         <div class="result-head">
           <div class="info" id="libInfo">商机库为空</div>
           <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+            <button id="libAddBtn" class="btn btn-add">增加</button>
             <button id="libRefreshBtn" class="btn btn-ghost">刷新</button>
-            <button id="libRemoveBtn" class="btn btn-ghost" disabled>移除选中</button>
-            <button id="syncBtn" class="btn btn-sync" disabled>同步选中到企业微信</button>
+            <button id="libRemoveBtn" class="btn btn-ghost" disabled>移除</button>
           </div>
         </div>
         <div id="libBody">
           <div class="state lib-empty">
             <div class="big">商机库暂无数据</div>
-            <div>在上方搜索后勾选有价值的线索，点击「加入商机库」即可沉淀到这里</div>
+            <div>点击「增加」手动新增一行开始记录客户商机</div>
           </div>
+        </div>
+      </div>
+
+      <!-- 第三块：商机复盘 -->
+      <div class="block-label" style="margin-top:36px"><span class="bl-dot"></span>商机复盘</div>
+      <div class="card">
+        <div class="review-empty">
+          <div class="re-icon">◷</div>
+          <div class="re-title">商机复盘 · 建设中</div>
+          <div class="re-sub">复盘将沉淀赢单 / 丢单经验与打法，敬请期待</div>
         </div>
       </div>
     </section>
@@ -608,6 +756,16 @@
       </div>
     </section>
   </main>
+
+  <!-- 商机看板弹窗 -->
+  <div id="boardMask" class="board-mask hidden">
+    <div class="board" role="dialog" aria-modal="true">
+      <button class="board-close" id="boardClose" aria-label="关闭">×</button>
+      <div class="board-head" id="boardHead"></div>
+      <div class="board-timeline" id="boardTimeline"></div>
+      <div class="board-foot" id="boardFoot"></div>
+    </div>
+  </div>
 
   <div id="toast" class="toast"></div>
 
@@ -714,119 +872,8 @@
     }
     $$(".tab").forEach(n => n.addEventListener("click", () => switchView(n.dataset.view)));
 
-    /* ===== 模块1：商机查询 ===== */
-    const STAGE_COLORS = {
-      "待跟进": "#c2c2c2", "已联系": "#909090", "商机确认": "#5c5c5c",
-      "方案报价": "#3a3a3a", "已成交": "#0a0a0a", "已搁置": "#d8d8d8",
-    };
+    /* ===== 商机阶段 ===== */
     let libStages = ["待跟进","已联系","商机确认","方案报价","已成交","已搁置"];
-
-    function renderLeads(data) {
-      currentLeads = data.leads || [];
-      $("#statRaw").textContent = data.raw_count ?? "—";
-      $("#statHit").textContent = currentLeads.length;
-      if (currentLeads.length === 0) {
-        $("#resultBody").innerHTML =
-          `<div class="state"><div class="big">没有命中符合条件的线索</div>
-           <div>试试更宽泛的领域词，或在 .env 调低 SCORE_THRESHOLD 阈值</div></div>`;
-        $("#resultInfo").textContent =
-          `关键词「${esc(data.keyword)}」：采集 ${data.raw_count} 条，无高分线索`;
-        updateAddBtn();
-        return;
-      }
-      const rows = currentLeads.map(l => `
-        <tr>
-          <td class="col-check"><input type="checkbox" class="row-check" data-id="${l.id}"></td>
-          <td class="col-company">${esc(l.company)}</td>
-          <td>${esc(l.industry)}</td>
-          <td>${esc(l.region)}</td>
-          <td class="muted">${esc(l.products)}</td>
-          <td class="est">${esc(l.monthly_spend)}</td>
-          <td>${l.website && l.website !== "待补充"
-                ? `<a class="link" href="${esc(l.website)}" target="_blank" rel="noopener">官网</a>`
-                : `<span class="muted">待补充</span>`}</td>
-          <td class="muted" title="${esc(l.reason)}">${esc(l.business)}</td>
-        </tr>`).join("");
-      $("#resultBody").innerHTML = `
-        <div class="table-wrap"><table>
-          <thead><tr>
-            <th class="col-check"><input type="checkbox" id="checkAll"></th>
-            <th>公司名称</th><th>公司行业</th><th>公司地域</th><th>售卖产品</th>
-            <th>商机月消</th><th>公司官网</th><th>公司业务</th>
-          </tr></thead>
-          <tbody>${rows}</tbody>
-        </table></div>`;
-      $("#resultInfo").innerHTML =
-        `关键词「<b>${esc(data.keyword)}</b>」：采集 ${data.raw_count} 条 → 精筛 <b>${currentLeads.length}</b> 条，勾选后加入商机库`;
-
-      $("#checkAll").addEventListener("change", e => {
-        $$(".row-check").forEach(c => (c.checked = e.target.checked));
-        updateAddBtn();
-      });
-      $$(".row-check").forEach(c => c.addEventListener("change", updateAddBtn));
-      updateAddBtn();
-    }
-
-    function selectedResultIds() {
-      return [...$$(".row-check:checked")].map(c => c.dataset.id);
-    }
-    function updateAddBtn() {
-      const n = selectedResultIds().length;
-      const btn = $("#addBtn");
-      btn.disabled = n === 0;
-      btn.textContent = n > 0 ? `加入商机库（${n}）` : "加入商机库";
-    }
-
-    async function doSearch() {
-      const kw = $("#kw").value.trim();
-      if (!kw) { toast("请输入关键词", "err"); return; }
-      $("#searchBtn").disabled = true;
-      $("#resultBody").innerHTML =
-        `<div class="state"><div class="spinner"></div>
-         <div class="big">正在全网搜索「${esc(kw)}」相关公司…</div>
-         <div>采集 + 打分 + 商机画像补全需要十几秒，请稍候</div></div>`;
-      $("#resultInfo").textContent = "搜索中…";
-      try {
-        const resp = await fetch("/api/search", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ keyword: kw }),
-        });
-        const data = await resp.json();
-        if (!data.ok) { toast(data.msg || "搜索失败", "err"); $("#resultInfo").textContent = "搜索失败"; }
-        else renderLeads(data);
-      } catch (e) {
-        toast("请求失败：" + e.message, "err");
-      } finally {
-        $("#searchBtn").disabled = false;
-      }
-    }
-
-    /* 加入商机库 */
-    async function doAddToLib() {
-      const ids = selectedResultIds();
-      if (ids.length === 0) return;
-      $("#addBtn").disabled = true;
-      try {
-        const resp = await fetch("/api/leads/add", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ids }),
-        });
-        const data = await resp.json();
-        if (data.ok) {
-          toast(`已加入 ${data.added} 条到商机库（已存在的自动跳过）`, "ok");
-          $$(".row-check:checked").forEach(c => (c.checked = false));
-          const all = $("#checkAll"); if (all) all.checked = false;
-          updateAddBtn();
-          loadLib();
-        } else {
-          toast(data.msg || "加入失败", "err");
-          updateAddBtn();
-        }
-      } catch (e) {
-        toast("请求失败：" + e.message, "err");
-        updateAddBtn();
-      }
-    }
 
     /* ===== 商机库 ===== */
     let libLoaded = false;
@@ -835,36 +882,16 @@
         `<option value="${esc(s)}"${s === cur ? " selected" : ""}>${esc(s)}</option>`).join("");
     }
     let libAllItems = [];
-    function libIndustries() {
-      const list = [];
-      libAllItems.forEach(l => {
-        const k = (l.industry && l.industry.trim()) ? l.industry.trim() : "未分类";
-        if (!list.includes(k)) list.push(k);
-      });
-      return list.sort((a, b) => a.localeCompare(b, "zh"));
-    }
-    let libIndustrySel = "__all__";
-    function industryFilterHtml() {
-      const inds = libIndustries();
-      const opts = ['<option value="__all__">全部行业</option>']
-        .concat(inds.map(i => `<option value="${esc(i)}"${i === libIndustrySel ? " selected" : ""}>${esc(i)}</option>`))
-        .join("");
-      return `<select id="libIndustryFilter" class="th-filter">${opts}</select>`;
-    }
 
     function renderLib(data) {
       libAllItems = data.leads || [];
       if (data.stages && data.stages.length) libStages = data.stages;
       renderLibRows();
+      renderDashboard();
     }
 
     function renderLibRows() {
-      const inds = libIndustries();
-      if (libIndustrySel !== "__all__" && !inds.includes(libIndustrySel)) libIndustrySel = "__all__";
-      const filter = libIndustrySel;
-      const items = filter === "__all__"
-        ? libAllItems
-        : libAllItems.filter(l => ((l.industry && l.industry.trim()) ? l.industry.trim() : "未分类") === filter);
+      const items = libAllItems;
 
       if (libAllItems.length === 0) {
         $("#libBody").innerHTML =
@@ -872,20 +899,20 @@
            <div>在上方搜索后勾选有价值的线索，点击「加入商机库」即可沉淀到这里</div></div>`;
         $("#libInfo").textContent = "商机库为空";
         $("#libRemoveBtn").disabled = true;
-        $("#syncBtn").disabled = true;
         return;
       }
 
-      const bodyRows = items.length === 0
-        ? `<tr><td colspan="9" class="lib-cell-empty" style="text-align:center;color:var(--text-sub);padding:26px 12px">「${esc(filter)}」行业暂无商机，切换其他行业或选择「全部行业」查看</td></tr>`
-        : items.map(l => `
+      const bodyRows = items.map(l => `
         <tr>
           <td class="col-check"><input type="checkbox" class="lib-check" data-id="${esc(l.id)}"></td>
-          <td class="col-company">${esc(l.company)}
-            ${l.synced ? '<span class="synced-tag">· 已同步</span>' : ''}</td>
-          <td>${esc(l.industry)}</td>
-          <td>${esc(l.region)}</td>
-          <td class="est">${esc(l.monthly_spend)}</td>
+          <td class="col-company"><input class="edit-input lib-edit" data-id="${esc(l.id)}" data-f="company"
+                value="${esc(l.company || '')}" placeholder="公司名称">${l.synced ? '<span class="synced-tag">· 已同步</span>' : ''}</td>
+          <td><input class="edit-input lib-edit" data-id="${esc(l.id)}" data-f="industry"
+                value="${esc(l.industry || '')}" placeholder="行业"></td>
+          <td><input class="edit-input lib-edit" data-id="${esc(l.id)}" data-f="region"
+                value="${esc(l.region || '')}" placeholder="地域"></td>
+          <td><input class="edit-input lib-edit est" data-id="${esc(l.id)}" data-f="monthly_spend"
+                value="${esc(l.monthly_spend || '')}" placeholder="月消"></td>
           <td>
             <select class="stage-select lib-stage" data-id="${esc(l.id)}">
               ${stageOptions(l.stage || "待跟进")}
@@ -897,25 +924,22 @@
                 value="${esc(l.next_action || '')}" placeholder="填写下一步"></td>
           <td><input class="edit-input lib-edit" data-id="${esc(l.id)}" data-f="source_url"
                 value="${esc(l.source_url || '')}" placeholder="填写网页链接"></td>
+          <td class="col-board"><button class="btn-board lib-board" data-id="${esc(l.id)}">看板</button></td>
         </tr>`).join("");
 
       $("#libBody").innerHTML = `
-        <div class="table-wrap"><table>
+        <div class="table-wrap"><table class="excel">
           <thead><tr>
             <th class="col-check"><input type="checkbox" id="libCheckAll"></th>
             <th>公司名称</th>
-            <th>行业 ${industryFilterHtml()}</th>
+            <th class="th-industry">行业</th>
             <th>地域</th><th>月消</th>
             <th>商机阶段</th><th>跟进记录</th><th>下一步动作</th><th>网页</th>
+            <th class="col-board">看板</th>
           </tr></thead>
           <tbody>${bodyRows}</tbody>
         </table></div>`;
-      $("#libInfo").innerHTML = filter === "__all__"
-        ? `共 <b>${libAllItems.length}</b> 条沉淀商机`
-        : `共 <b>${libAllItems.length}</b> 条 · 「${esc(filter)}」<b>${items.length}</b> 条`;
-
-      const indSel = $("#libIndustryFilter");
-      if (indSel) indSel.addEventListener("change", e => { libIndustrySel = e.target.value; renderLibRows(); });
+      $("#libInfo").innerHTML = `共 <b>${libAllItems.length}</b> 条沉淀商机`;
 
       const checkAll = $("#libCheckAll");
       if (checkAll) checkAll.addEventListener("change", e => {
@@ -934,10 +958,10 @@
           timer = setTimeout(() => pushLibUpdate(id, { [f]: v }), 600);
         });
       });
+      $$(".lib-board").forEach(b => b.addEventListener("click", e => openBoard(e.target.dataset.id)));
 
       if (items.length === 0) {
         $("#libRemoveBtn").disabled = true;
-        $("#syncBtn").disabled = true;
       } else {
         updateLibBtns();
       }
@@ -958,9 +982,6 @@
     function updateLibBtns() {
       const n = selectedLibIds().length;
       $("#libRemoveBtn").disabled = n === 0;
-      const sync = $("#syncBtn");
-      sync.disabled = n === 0;
-      sync.textContent = n > 0 ? `同步选中 ${n} 条到企业微信` : "同步选中到企业微信";
     }
 
     async function loadLib() {
@@ -987,42 +1008,187 @@
       } catch (e) { toast("移除失败：" + e.message, "err"); }
     }
 
-    async function doSync() {
-      const ids = selectedLibIds();
-      if (ids.length === 0) return;
-      $("#syncBtn").disabled = true;
-      toast(`正在同步 ${ids.length} 条…`, "info");
+    async function doAddBlankLib() {
       try {
-        const resp = await fetch("/api/sync", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ids }),
-        });
-        const data = await resp.json();
-        if (data.ok) {
-          toast(`已同步 ${data.written} 条到企业微信表格`, "ok");
-          loadLib();
-        } else {
-          toast(data.msg || "同步失败", "err");
-          updateLibBtns();
-        }
-      } catch (e) {
-        toast("同步请求失败：" + e.message, "err");
-        updateLibBtns();
-      }
+        const r = await fetch("/api/leads/add-blank", { method: "POST" });
+        const d = await r.json();
+        if (d.ok) { toast("已新增一行，可直接在表格中填写", "ok"); loadLib(); }
+        else { toast(d.msg || "新增失败", "err"); }
+      } catch (e) { toast("新增失败：" + e.message, "err"); }
     }
 
-    async function checkConfig() {
-      try {
-        const r = await fetch("/api/config");
-        const d = await r.json();
-        if (!d.webhook_ready) {
-          const w = $("#configWarn");
-          w.classList.remove("hidden");
-          w.innerHTML = "提示：企业微信 Webhook / 字段 ID 尚未配置，搜索功能正常，"
-            + "但「同步」会失败。请在项目 .env 中填写后重启服务。";
-        }
-      } catch (e) {}
+    /* ===== 商机情况：数据看板 + 看板弹窗 ===== */
+    const MONTH_TARGET_WAN = 60;                 // 本月目标 GMV（万元/月，可按需调整）
+    const MILESTONES = ["对接", "需求", "测试", "赢单"];
+    const STAGE_SEG = {                            // pipeline 各阶段配色
+      "待跟进": "#d8d8de", "已联系": "#b9b9c2", "商机确认": "#ffb066",
+      "方案报价": "#ff8a3c", "已成交": "#ff6a00", "已搁置": "#ededf0",
+    };
+    function spendWan(l) {
+      const s = String(l.monthly_spend || "");
+      const m = s.match(/[\d.]+/);
+      if (!m) return 0;
+      let v = parseFloat(m[0]) || 0;
+      if (s.includes("万")) return v;
+      if (v >= 1000) return v / 10000;            // 元 → 万元
+      return v;
     }
+    function stageMilestone(stage) {
+      if (stage === "商机确认") return 1;
+      if (stage === "方案报价") return 2;
+      if (stage === "已成交") return 3;
+      return 0;                                    // 待跟进/已联系/已搁置/其它
+    }
+
+    function renderDashboard() {
+      const host = $("#dashGrid");
+      if (!host) return;
+      const items = libAllItems;
+      const won = items.filter(l => l.stage === "已成交");
+      const active = items.filter(l => l.stage !== "已成交" && l.stage !== "已搁置");
+      const wonWan = won.reduce((s, l) => s + spendWan(l), 0);
+      const pipeWan = active.reduce((s, l) => s + spendWan(l), 0);
+      const monthPct = MONTH_TARGET_WAN ? Math.min(100, Math.round(wonWan / MONTH_TARGET_WAN * 100)) : 0;
+      const quarterPct = MONTH_TARGET_WAN ? Math.min(100, Math.round(wonWan / (MONTH_TARGET_WAN * 3) * 100)) : 0;
+
+      // 重点攻坚：商机确认 / 方案报价，按月消降序
+      const key = active.filter(l => l.stage === "商机确认" || l.stage === "方案报价")
+        .sort((a, b) => spendWan(b) - spendWan(a));
+
+      // 新增线索：近 6 个自然月
+      const now = new Date();
+      const buckets = [];
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        buckets.push({ y: d.getFullYear(), m: d.getMonth(), label: (d.getMonth() + 1) + "月", n: 0 });
+      }
+      items.forEach(l => {
+        if (!l.added_at) return;
+        const d = new Date(l.added_at * 1000);
+        const b = buckets.find(x => x.y === d.getFullYear() && x.m === d.getMonth());
+        if (b) b.n++;
+      });
+      const newThisMonth = buckets[buckets.length - 1].n;
+      const maxN = Math.max(1, ...buckets.map(b => b.n));
+
+      // pipeline 阶段分布
+      const segOrder = ["待跟进", "已联系", "商机确认", "方案报价"];
+      const segData = segOrder.map(st => ({
+        st, wan: active.filter(l => l.stage === st).reduce((s, l) => s + spendWan(l), 0),
+      })).filter(s => s.wan > 0);
+      const segTotal = segData.reduce((s, x) => s + x.wan, 0) || 1;
+
+      const fmt = n => (Math.round(n * 10) / 10).toLocaleString("zh-CN");
+
+      host.innerHTML = `
+        <div class="dash-card dc-goals">
+          <div class="dc-title">本月 / 本季<b>目标</b>达成</div>
+          <div class="rings">
+            <div class="ring-item">
+              <div class="ring" style="--pct:${monthPct}">
+                <span class="ring-num">${monthPct}%</span>
+              </div>
+              <div class="ring-cap">本月目标</div>
+              <div class="ring-meta">${fmt(wonWan)} / ${MONTH_TARGET_WAN} 万</div>
+            </div>
+            <div class="ring-item">
+              <div class="ring" style="--pct:${quarterPct};--rc:#0a0a0a">
+                <span class="ring-num">${quarterPct}%</span>
+              </div>
+              <div class="ring-cap">本季目标</div>
+              <div class="ring-meta">${fmt(wonWan)} / ${MONTH_TARGET_WAN * 3} 万</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card dc-pipe">
+          <div class="dc-title">Pipeline <b>总估值</b></div>
+          <div class="pipe-num">${fmt(pipeWan)}<span class="u">万 / 月</span></div>
+          <div class="pipe-meta">在谈商机 ${active.length} 个 · 年化约 ${fmt(pipeWan * 12)} 万</div>
+          <div class="pipe-bar">
+            ${segData.map(s => `<div class="pipe-seg" style="width:${(s.wan / segTotal * 100).toFixed(1)}%;background:${STAGE_SEG[s.st]}"></div>`).join("") || '<div class="pipe-seg" style="width:100%;background:#ededf0"></div>'}
+          </div>
+          <div class="pipe-legend">
+            ${segData.map(s => `<span class="pl-item"><span class="pl-dot" style="background:${STAGE_SEG[s.st]}"></span>${esc(s.st)} ${fmt(s.wan)}万</span>`).join("") || '<span class="pl-item" style="color:var(--text-dim)">暂无在谈商机</span>'}
+          </div>
+        </div>
+
+        <div class="dash-card dc-new">
+          <div class="dc-title">本月<b>新增线索</b></div>
+          <div class="new-num">${newThisMonth}</div>
+          <div class="new-sub">个 · 近 6 个月走势</div>
+          <div class="spark">
+            ${buckets.map((b, i) => `
+              <div class="spark-col ${i === buckets.length - 1 ? "cur" : ""}">
+                <div class="spark-bar" style="height:${Math.round(b.n / maxN * 56) + 4}px"></div>
+                <div class="spark-lbl">${b.label}</div>
+              </div>`).join("")}
+          </div>
+        </div>
+
+        <div class="dash-card dc-key">
+          <div class="dc-title">重点<b>攻坚商机</b> · ${key.length} 个（商机确认 / 方案报价）</div>
+          ${key.length === 0
+            ? '<div class="key-empty">暂无处于「商机确认 / 方案报价」阶段的商机</div>'
+            : `<div class="key-list">${key.slice(0, 6).map((l, i) => `
+                <div class="key-item">
+                  <div class="key-rank">${i + 1}</div>
+                  <div class="key-main">
+                    <div class="key-co">${esc(l.company || "未命名商机")}</div>
+                    <div class="key-meta">${esc(l.stage)} · ${esc(l.industry || "—")} · ${esc(l.region || "—")}</div>
+                  </div>
+                  <div class="key-spend">${esc(l.monthly_spend || "—")}</div>
+                </div>`).join("")}</div>`}
+        </div>`;
+    }
+
+    function openBoard(id) {
+      const l = libAllItems.find(x => x.id === id);
+      if (!l) return;
+      const cur = stageMilestone(l.stage);
+      const shelved = l.stage === "已搁置";
+
+      $("#boardHead").innerHTML = `
+        <div class="board-co">${esc(l.company || "未命名商机")}</div>
+        <div class="board-chips">
+          <span class="board-chip"><span class="ck">行业</span>${esc(l.industry || "—")}</span>
+          <span class="board-chip"><span class="ck">地域</span>${esc(l.region || "—")}</span>
+          <span class="board-chip"><span class="ck">月消耗</span>${esc(l.monthly_spend || "—")}</span>
+          <span class="board-chip stage">${esc(l.stage || "待跟进")}</span>
+        </div>`;
+
+      const stateText = i => {
+        if (shelved) return i === 0 ? "已搁置" : "—";
+        if (i < cur) return "已完成";
+        if (i === cur) return "进行中";
+        return "未开始";
+      };
+      $("#boardTimeline").innerHTML = `
+        <div class="tl-track">
+          ${MILESTONES.map((name, i) => {
+            const cls = shelved ? "" : (i < cur ? "done" : (i === cur ? "cur" : ""));
+            return `
+            <div class="tl-node ${cls}">
+              <div class="tl-line"></div>
+              <div class="tl-dot">${(!shelved && i < cur) ? "✓" : (i + 1)}</div>
+              <div class="tl-name">${name}</div>
+              <div class="tl-state">${stateText(i)}</div>
+            </div>`;
+          }).join("")}
+        </div>`;
+
+      const v = (x) => x && String(x).trim() ? esc(x) : '<span class="empty">暂无</span>';
+      const urlVal = l.source_url && l.source_url.trim() && l.source_url !== "待补充"
+        ? `<a href="${esc(l.source_url)}" target="_blank" rel="noopener">${esc(l.source_url)}</a>`
+        : '<span class="empty">暂无</span>';
+      $("#boardFoot").innerHTML = `
+        <div class="bf-row"><div class="bf-k">跟进记录</div><div class="bf-v">${v(l.follow_up)}</div></div>
+        <div class="bf-row"><div class="bf-k">下一步动作</div><div class="bf-v">${v(l.next_action)}</div></div>
+        <div class="bf-row"><div class="bf-k">网页 / 来源</div><div class="bf-v">${urlVal}</div></div>`;
+
+      $("#boardMask").classList.remove("hidden");
+    }
+    function closeBoard() { $("#boardMask").classList.add("hidden"); }
 
     /* ===== 模块2：实时新闻 ===== */
     function regionPill(r) {
@@ -1138,14 +1304,21 @@
     }
 
     /* ===== 事件绑定 ===== */
-    $("#searchBtn").addEventListener("click", doSearch);
-    $("#kw").addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
-    $("#addBtn").addEventListener("click", doAddToLib);
-    $("#syncBtn").addEventListener("click", doSync);
+    $("#libAddBtn").addEventListener("click", doAddBlankLib);
     $("#libRefreshBtn").addEventListener("click", loadLib);
     $("#libRemoveBtn").addEventListener("click", doRemoveLib);
-    $$(".tag").forEach(t =>
-      t.addEventListener("click", () => { $("#kw").value = t.textContent; doSearch(); }));
+
+    // 商机看板弹窗
+    $("#boardClose").addEventListener("click", closeBoard);
+    $("#boardMask").addEventListener("click", e => { if (e.target.id === "boardMask") closeBoard(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeBoard(); });
+
+    // 页头日期
+    (function setOpsDate() {
+      const d = new Date();
+      const el = $("#opsDate");
+      if (el) el.textContent = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`;
+    })();
 
     // 模型页：品牌下拉 + 翻页
     $("#vendorSelect").addEventListener("change", renderPriceTables);
@@ -1153,7 +1326,6 @@
     $("#pagePrev").addEventListener("click", () => gotoPage(pricePage === 0 ? 1 : 0));
     $("#pageNext").addEventListener("click", () => gotoPage(pricePage === 0 ? 1 : 0));
 
-    checkConfig();
     loadLib();   // 进入页面即加载已沉淀商机库
   </script>
 </body>

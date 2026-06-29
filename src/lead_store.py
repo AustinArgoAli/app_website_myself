@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import threading
 import time
+import uuid
 from pathlib import Path
 from typing import Optional
 
@@ -80,9 +81,28 @@ def add_leads(leads: list[dict]) -> int:
     return added
 
 
+def add_blank() -> dict:
+    """手动新增一条空白商机，字段可在前端表格中直接填写。返回新条目。"""
+    with _LOCK:
+        store = _load()
+        lid = uuid.uuid4().hex[:12]
+        item = {
+            "id": lid, "company": "", "industry": "", "region": "",
+            "products": "", "monthly_spend": "", "business": "",
+            "website": "待补充", "type": "潜在客户", "score": 0,
+            "reason": "", "source_url": "",
+            "stage": "待跟进", "follow_up": "", "next_action": "",
+            "added_at": int(time.time()), "synced": False,
+        }
+        store[lid] = item
+        _save(store)
+        return item
+
+
 def update_lead(lead_id: str, fields: dict) -> Optional[dict]:
-    """更新单条商机的人工维护字段（跟进记录/下一步/阶段）。返回更新后的条目或 None。"""
-    allowed = {"follow_up", "next_action", "stage", "source_url"}
+    """更新单条商机的可维护字段（公司/行业/地域/月消/跟进/下一步/阶段/网页）。返回更新后的条目或 None。"""
+    allowed = {"company", "industry", "region", "monthly_spend",
+               "follow_up", "next_action", "stage", "source_url"}
     with _LOCK:
         store = _load()
         item = store.get(lead_id)

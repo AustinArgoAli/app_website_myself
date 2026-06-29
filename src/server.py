@@ -81,6 +81,10 @@ class AddLeadsReq(BaseModel):
 
 class UpdateLeadReq(BaseModel):
     id: str
+    company: Optional[str] = None
+    industry: Optional[str] = None
+    region: Optional[str] = None
+    monthly_spend: Optional[str] = None
     follow_up: Optional[str] = None
     next_action: Optional[str] = None
     stage: Optional[str] = None
@@ -170,10 +174,21 @@ def leads_list() -> dict:
     return {"ok": True, "count": len(items), "leads": items, "stages": lead_store.STAGES}
 
 
+@app.post("/api/leads/add-blank")
+def leads_add_blank() -> dict:
+    """手动新增一条空白商机，前端可直接在表格中填写。"""
+    item = lead_store.add_blank()
+    return {"ok": True, "lead": item, "count": len(lead_store.list_leads())}
+
+
 @app.post("/api/leads/update")
 def leads_update(req: UpdateLeadReq) -> dict:
     """更新商机库单条的跟进进度。"""
     fields = {k: v for k, v in {
+        "company": req.company,
+        "industry": req.industry,
+        "region": req.region,
+        "monthly_spend": req.monthly_spend,
         "follow_up": req.follow_up,
         "next_action": req.next_action,
         "stage": req.stage,
